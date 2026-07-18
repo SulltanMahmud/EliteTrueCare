@@ -1,0 +1,98 @@
+.product-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(12, 25, 14, 0.76);
+}
+
+.product-modal-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(280px, 1.15fr);
+  width: min(920px, 100%);
+  max-height: min(720px, calc(100vh - 48px));
+  overflow: auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.product-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  color: #1a2e1a;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.modal-img-side,
+.modal-text-side {
+  padding: 34px;
+}
+
+.modal-img-side {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: #f6f3e9;
+}
+
+.modal-img-side img {
+  width: min(280px, 100%);
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.modal-text-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.modal-text-side h2 {
+  margin: 0 0 14px;
+  color: #1a2e1a;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.modal-text-side p {
+  color: rgba(26, 46, 26, 0.76);
+  line-height: 1.75;
+}
+
+.benefits-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.benefit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  color: #244324;
+  background: rgba(92, 122, 78, 0.12);
+}
+
+@media (max-width: 760px) {
+  .product-modal-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-img-side,
+  .modal-text-side {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div class="label">Natural &amp; Herbal</div>
+  <h1>Our <span>Products</span></h1>
+  <p>Premium quality herbal supplements crafted from nature's finest ingredients for your well-being.</p>
+  <div class="header-divider"></div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tab-group">
+    @for (tab of tabs; track tab.key) {
+      <button class="tab-btn" type="button" [class.active]="activeTab() === tab.key" (click)="selectTab(tab.key)">
+        {{ tab.label }}
+        <span class="tab-count">{{ catalog[tab.key].length }}</span>
+      </button>
+    }
+  </div>
+</div>
+
+<section class="products-section">
+  <div class="container-xl">
+    <div class="product-panel active">
+      <div class="row g-4">
+        @for (product of products(); track product.name) {
+          <div class="col-12 col-sm-6 col-lg-3 fade-in-card">
+            <div class="product-card">
+              <div class="card-img-wrap">
+                <img [src]="product.img" [alt]="product.name" loading="lazy">
+              </div>
+              <div class="card-body-custom">
+                <span class="tag-pill">{{ product.badge }}</span>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-desc">{{ product.desc }}</p>
+                <button class="btn-view" type="button" (click)="openProduct(product)">
+                  View Details
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (selectedProduct(); as product) {
+  <div class="product-modal-backdrop" (click)="closeProduct()">
+    <section class="product-modal-shell" role="dialog" aria-modal="true" [attr.aria-label]="product.name" (click)="$event.stopPropagation()">
+      <button class="product-modal-close" type="button" (click)="closeProduct()" aria-label="Close product details">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-img-side">
+        <span class="tag-pill">{{ product.badge }}</span>
+        <img [src]="product.img" [alt]="product.name">
+      </div>
+      <div class="modal-text-side">
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.fullDesc }}</p>
+        <div class="benefits-wrap">
+          @for (benefit of product.benefits; track benefit) {
+            <span class="benefit-chip"><i class="fa-solid fa-check"></i> {{ benefit }}</span>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+}

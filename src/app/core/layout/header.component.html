@@ -1,0 +1,448 @@
+<div class="app-fab">
+  <div
+    class="app-card"
+    id="rwAppCard"
+    [class.open]="appCardOpen"
+    [style.display]="appCardOpen ? 'block' : 'none'"
+  >
+    <div class="app-card-shimmer"></div>
+    <div
+      class="rw-leaf"
+      style="
+        width: 7px;
+        height: 7px;
+        background: #4a8c52;
+        top: 14%;
+        left: 74%;
+        animation-delay: 0s;
+      "
+    ></div>
+    <div
+      class="rw-leaf"
+      style="
+        width: 4px;
+        height: 4px;
+        background: #c9a84c;
+        top: 58%;
+        left: 86%;
+        animation-delay: 1.3s;
+        border-radius: 50%;
+      "
+    ></div>
+    <div
+      class="rw-leaf"
+      style="
+        width: 6px;
+        height: 6px;
+        background: #6ab572;
+        top: 34%;
+        left: 64%;
+        animation-delay: 2.6s;
+      "
+    ></div>
+    <div class="app-card-body">
+      <div class="app-card-row">
+        <div class="rw-app-info">
+          <h4>Elite True Care App</h4>
+          <p>Ancient Wisdom - Modern Wellness</p>
+        </div>
+        <button
+          class="rw-close-btn"
+          type="button"
+          (click)="toggleAppCard()"
+          aria-label="Close app download card"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="rw-stars-row">
+        <span class="rw-free-pill">Free</span>
+      </div>
+      <div class="rw-store-btns">
+        <a
+          [href]="appDownloadUrl"
+          download="app-release.apk"
+          type="application/vnd.android.package-archive"
+          class="rw-store-btn"
+        >
+          <i class="fa-brands fa-apple"></i>
+          <div class="rw-store-lbl">
+            <span>Download on the</span>
+            <span>App Store</span>
+          </div>
+        </a>
+        <a
+          [href]="appDownloadUrl"
+          download="app-release.apk"
+          type="application/vnd.android.package-archive"
+          class="rw-store-btn"
+        >
+          <i class="fa-brands fa-google-play"></i>
+          <div class="rw-store-lbl">
+            <span>Get it on</span>
+            <span>Google Play</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="rw-fab-row">
+    <span class="rw-fab-label">Get the App</span>
+    <button
+      class="rw-fab-btn"
+      type="button"
+      (click)="toggleAppCard()"
+      aria-label="Download Elite True Care App"
+    >
+      <div class="rw-fab-dot"></div>
+      <i class="fa-solid fa-mobile-screen"></i>
+    </button>
+  </div>
+</div>
+ 
+
+<nav class="navbar" id="mainNav" [class.scrolled]="isScrolled">
+  <div class="navbar-inner">
+    <!-- LEFT: Logo Panel -->
+    <a class="navbar-brand" routerLink="/">
+      <div class="logo-icon">
+        <img
+          src="/assets/images/logo/elite-logo.jpeg"
+          alt="Elite True Care"
+          class="img-fluid"
+        />
+      </div>
+      <div class="logo-text">
+        <span class="brand-name"
+          > <span style="color: #4caf50;"> Elite</span> <span class="brand-name--accent">True Care</span></span
+        >
+        <span class="brand-sub">
+          <span class="brand-sub__line"></span>
+          Ancient Wisdom · Modern Wellness
+        </span>
+      </div>
+    </a>
+
+    <!-- RIGHT: Nav Panel -->
+    <div class="navbar-right">
+      <!-- Desktop Nav Links -->
+      <ul class="navbar-nav d-none d-lg-flex">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Home</a
+          >
+        </li>
+
+        <!-- About with dropdown -->
+        <li
+          class="nav-item nav-item--dropdown"
+          (mouseenter)="openDropdown('about')"
+          (mouseleave)="closeDropdown('about')"
+        >
+          <a
+            class="nav-link nav-link--has-dropdown"
+            routerLink="/about"
+            routerLinkActive="active"
+          >
+            About Us
+            <svg class="dropdown-chevron" viewBox="0 0 10 6" fill="none">
+              <path
+                d="M1 1l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <div class="dropdown-panel" [class.open]="activeDropdown === 'about'">
+             <a
+              routerLink="/about"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >About Us</a
+            >
+            <a
+              routerLink="/team"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >Wellness Center</a
+            >
+            <a
+              routerLink="/gallery"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >Gallery</a
+            >
+            <a
+              routerLink="/testimonials"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >Testimonials</a
+            >
+          </div>
+        </li>
+
+        <!-- Products with dropdown -->
+        <li
+          class="nav-item nav-item--dropdown"
+          (mouseenter)="openDropdown('products')"
+          (mouseleave)="closeDropdown('products')"
+        >
+          <a
+            class="nav-link nav-link--has-dropdown"
+            routerLink="/products"
+            routerLinkActive="active"
+          >
+            Products
+            <svg class="dropdown-chevron" viewBox="0 0 10 6" fill="none">
+              <path
+                d="M1 1l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <div
+            class="dropdown-panel"
+            [class.open]="activeDropdown === 'products'"
+          >
+            <a
+              routerLink="/future-projects"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >Reward</a
+            >
+            <a
+              routerLink="/elite-true-care"
+              routerLinkActive="active"
+              class="dropdown-link"
+              >Elite True Care</a
+            >
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active"
+            >Contact</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/privacy-policy"
+            routerLinkActive="active"
+            >Partner Program</a
+          >
+        </li>
+        <li class="nav-item">
+          
+
+            <a
+              routerLink="/team"
+              routerLinkActive="active"
+              class="nav-link"
+              >Wellness Center</a
+            >
+        </li>
+
+        <!-- Login CTA -->
+        <li class="nav-item nav-item--cta">
+          <a [href]="loginUrl" class="nav-cta">Login</a>
+        </li>
+      </ul>
+
+      <!-- Mobile: Login + Hamburger -->
+      <div class="mobile-controls d-flex d-lg-none align-items-center gap-3">
+        <a [href]="loginUrl" class="nav-cta-mob">Login</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          (click)="toggleDrawer()"
+          aria-label="Open menu"
+        >
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+          <span class="toggler-bar"></span>
+        </button>
+      </div>
+    </div>
+    <!-- /navbar-right -->
+  </div>
+  <!-- /navbar-inner -->
+</nav>
+
+<!-- Drawer Overlay -->
+<button
+  class="nav-drawer-overlay"
+  type="button"
+  [class.open]="drawerOpen"
+  (click)="closeDrawer()"
+  aria-label="Close menu"
+></button>
+
+<!-- Off-canvas Drawer -->
+<div class="nav-drawer" [class.open]="drawerOpen">
+  <div class="drawer-header">
+    <div class="drawer-logo">
+      <div class="logo-icon logo-icon--sm">
+        <img
+          src="/assets/images/logo/Elite-True-Care-Logo-_3.png"
+          alt="Elite True Care"
+          class="img-fluid"
+        />
+      </div>
+      <div>
+        <span class="drawer-brand-name"
+          >Elite <span class="drawer-brand-accent">True Care</span></span
+        >
+      </div>
+    </div>
+    <button
+      class="drawer-close"
+      type="button"
+      (click)="closeDrawer()"
+      aria-label="Close menu"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <nav class="drawer-nav">
+    <a
+      routerLink="/"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeDrawer()"
+      >Home</a
+    >
+    <a
+      routerLink="/about"
+      routerLinkActive="active-link"
+      (click)="closeDrawer()"
+      >About</a
+    >
+
+    <!-- About sub-items accordion -->
+    <button
+      class="drawer-accordion-btn"
+      (click)="toggleMobileAccordion('about')"
+      [class.active]="mobileAccordion === 'about'"
+    >
+      <span>About &amp; More</span>
+      <svg
+        class="accordion-chevron"
+        [class.rotated]="mobileAccordion === 'about'"
+        viewBox="0 0 10 6"
+        fill="none"
+      >
+        <path
+          d="M1 1l4 4 4-4"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <div
+      class="drawer-accordion-body"
+      [class.open]="mobileAccordion === 'about'"
+    >
+      <a
+        routerLink="/team"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >Our Team</a
+      >
+      <a
+        routerLink="/gallery"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >Gallery</a
+      >
+      <a
+        routerLink="/testimonials"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >Testimonials</a
+      >
+    </div>
+
+    <button
+      class="drawer-accordion-btn"
+      (click)="toggleMobileAccordion('products')"
+      [class.active]="mobileAccordion === 'products'"
+    >
+      <span>Products</span>
+      <svg
+        class="accordion-chevron"
+        [class.rotated]="mobileAccordion === 'products'"
+        viewBox="0 0 10 6"
+        fill="none"
+      >
+        <path
+          d="M1 1l4 4 4-4"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <div
+      class="drawer-accordion-body"
+      [class.open]="mobileAccordion === 'products'"
+    >
+      <a
+        routerLink="/products"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >All Products</a
+      >
+      <a
+        routerLink="/future-projects"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >Future Projects</a
+      >
+      <a
+        routerLink="/elite-true-care"
+        routerLinkActive="active-link"
+        (click)="closeDrawer()"
+        >Elite True Care</a
+      >
+    </div>
+
+    <a
+      routerLink="/contact"
+      routerLinkActive="active-link"
+      (click)="closeDrawer()"
+      >Contact</a
+    >
+    <a
+      routerLink="/privacy-policy"
+      routerLinkActive="active-link"
+      (click)="closeDrawer()"
+      >Privacy Policy</a
+    >
+  </nav>
+
+  <div class="drawer-footer">
+    <div class="drawer-socials">
+      <a href="#" class="nav-social" aria-label="Facebook"
+        ><i class="fab fa-facebook-f"></i
+      ></a>
+      <a href="#" class="nav-social nav-social--yt" aria-label="YouTube"
+        ><i class="fab fa-youtube"></i
+      ></a>
+    </div>
+    <a [href]="loginUrl" class="drawer-cta">Log In</a>
+  </div>
+</div>

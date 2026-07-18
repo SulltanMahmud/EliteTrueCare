@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../AutoSoft"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "EliteTrueCare"
+	}
+}
